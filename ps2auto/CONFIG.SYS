@@ -1,0 +1,5 @@
+stacks=0,0
+buffers=20
+files=20
+DEVICE=A:\TPRAM.SYS
+SHELL=A:\PS2AUTO.COM
