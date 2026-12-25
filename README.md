@@ -41,6 +41,7 @@ All these diskettes **flash without a battery pack**: their copy of IBM's flashe
 |---|---|
 | [`755ce-tpsetup-121399.img`](https://github.com/csulaguy/thinkpad-755cx-bios/raw/main/testing/755ce-tpsetup-121399.img) | 121299 plus: vertical expansion; Mwave DSP, SoundBlaster, MIDI and modem resources; infrared port (on/off, COM address, IRQ, fast IR address, DMA, front/rear window, ThinkPad or Sharp mode); serial port address; TrackPoint; a **755CD Only** section with the joystick port and enhanced video (on/off, IRQ). BIOS date 12/13/99, so it flashes over 121299 |
 | [`ps2auto.img`](https://github.com/csulaguy/thinkpad-755cx-bios/raw/main/testing/ps2auto.img) | PS2AUTO: runs every PS2.EXE setting (520 commands) and logs the CMOS/SMAPI changes to A:\PS2LOG.TXT. Saves your CMOS first (A:\CMOSORIG.BIN) and has a RESTORE command. Needs a ThinkPad. The first version ran to the end on a 755CX; this one fixes its restore |
+| [`755ce-tpsetup-121399-batterypopup.img`](https://github.com/csulaguy/thinkpad-755cx-bios/raw/main/testing/755ce-tpsetup-121399-batterypopup.img) | 121399 plus the optional **Fn+F2 battery popup** (701-style gauge drawn with the WD90C24 overlay cursor; works under any OS). Popup works on a 755CX; a faint text-mode-only horizontal artifact is still open. See [batterypopup/](batterypopup/) |
 
 To flash: boot the flash disk, answer the prompts, press Y, then power off and on with the disk still in the
 drive. IBM's flasher only flashes a BIOS with a date different from the one in the machine; with an older date
@@ -93,6 +94,18 @@ Check a build in the emulator (Unicorn) before flashing:
 | `tools/szdd.py` | expands IBM's SZDD-compressed (`*.EX_`, `*.DL_`) files |
 | `emu/ce_launch_test.py` | runs IBM's launcher and decompressor on a built image |
 | `ps2auto/` | PS2AUTO source, script generator and log parser |
+
+## Fn+F2 battery popup (optional)
+
+[`batterypopup/`](batterypopup/) adds an optional **701-style battery gauge**: press **Fn+F2**
+and a small battery icon with the live charge percentage pops up in the upper-right corner;
+Fn+F2 again dismisses it. It is drawn with the WD90C24A **hardware overlay cursor**, so it
+works under any OS (DOS, Windows, NT, OS/2) with no driver, exactly like the real ThinkPad
+701. The icon is grey/white/black on purpose - those palette indices stay put across 16- and
+256-colour modes on every OS. It is spliced onto a built tpsetup image by `build_popup.py`;
+the prebuilt result is [`testing/755ce-tpsetup-121399-batterypopup.img`](testing/755ce-tpsetup-121399-batterypopup.img).
+Works on a 755CX; a faint text-mode-only horizontal artifact is still being chased, which is
+why it lives in `testing/`.
 
 ## Safety
 

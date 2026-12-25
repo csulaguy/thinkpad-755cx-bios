@@ -1,3 +1,4 @@
 tpsetup/out/
 __pycache__/
 *.FL1
+batterypopup/popup.bin
